@@ -1,0 +1,12 @@
+{
+  "survey_date": "2025-03-10",
+  "team": "Platform Team",
+  "responses": [
+    {"developer": "dev_a", "overall_satisfaction": 4, "tools_satisfaction": 3, "process_satisfaction": 4, "workload_balance": 4},
+    {"developer": "dev_b", "overall_satisfaction": 3, "tools_satisfaction": 4, "process_satisfaction": 3, "workload_balance": 3},
+    {"developer": "dev_c", "overall_satisfaction": 5, "tools_satisfaction": 4, "process_satisfaction": 4, "workload_balance": 5},
+    {"developer": "dev_d", "overall_satisfaction": 3, "tools_satisfaction": 3, "process_satisfaction": 3, "workload_balance": 4},
+    {"developer": "dev_e", "overall_satisfaction": 4, "tools_satisfaction": 4, "process_satisfaction": 4, "workload_balance": 3},
+    {"developer": "dev_f", "overall_satisfaction": 4, "tools_satisfaction": 3, "process_satisfaction": 5, "workload_balance": 4}
+  ]
+}

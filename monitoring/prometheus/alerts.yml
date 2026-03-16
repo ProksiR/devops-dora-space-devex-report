@@ -1,0 +1,45 @@
+# alerts.yml — Правила алертинга DORA / SPACE / DevEx
+groups:
+  - name: dora_alerts
+    rules:
+      - alert: HighLeadTime
+        expr: dora_lead_time_minutes > 120
+        for: 5m
+        labels: { severity: warning, framework: dora }
+        annotations:
+          summary: "Lead Time > 2 часов ({{ $value }} мин)"
+
+      - alert: HighChangeFailureRate
+        expr: dora_change_failure_rate > 15
+        for: 5m
+        labels: { severity: critical, framework: dora }
+        annotations:
+          summary: "CFR > 15% ({{ $value }}%)"
+
+      - alert: HighMTTR
+        expr: dora_mttr_minutes > 60
+        for: 5m
+        labels: { severity: warning, framework: dora }
+        annotations:
+          summary: "MTTR > 1 час ({{ $value }} мин)"
+
+      - alert: SlowPipeline
+        expr: space_pipeline_duration_minutes > 15
+        for: 5m
+        labels: { severity: warning, framework: space }
+        annotations:
+          summary: "CI pipeline > 15 мин"
+
+      - alert: LowDevExScore
+        expr: devex_flow_state < 3.0
+        for: 10m
+        labels: { severity: warning, framework: devex }
+        annotations:
+          summary: "DevEx Flow State < 3.0"
+
+      - alert: StaleMetrics
+        expr: time() - metrics_last_updated > 300
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "Collector не обновляет метрики > 5 мин"

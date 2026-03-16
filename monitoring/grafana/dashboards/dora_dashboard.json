@@ -1,0 +1,299 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "DORA METRICS",
+      "type": "row",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "collapsed": false
+    },
+    {
+      "title": "Deployment Frequency",
+      "description": "Деплоев в неделю",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "dora_deployment_frequency", "legendFormat": "deploys/week" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "red" },
+              { "value": 1, "color": "orange" },
+              { "value": 4, "color": "yellow" },
+              { "value": 7, "color": "green" }
+            ]
+          },
+          "unit": "none",
+          "mappings": []
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background"
+      }
+    },
+    {
+      "title": "Lead Time",
+      "description": "Время от коммита до деплоя (мин)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "dora_lead_time_minutes", "legendFormat": "min" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "green" },
+              { "value": 60, "color": "yellow" },
+              { "value": 120, "color": "orange" },
+              { "value": 1440, "color": "red" }
+            ]
+          },
+          "unit": "m"
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "background"
+      }
+    },
+    {
+      "title": "Change Failure Rate",
+      "description": "% деплоев, вызвавших сбои",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "dora_change_failure_rate", "legendFormat": "CFR" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "min": 0, "max": 50,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "green" },
+              { "value": 5, "color": "yellow" },
+              { "value": 10, "color": "orange" },
+              { "value": 15, "color": "red" }
+            ]
+          },
+          "unit": "percent"
+        }
+      }
+    },
+    {
+      "title": "MTTR",
+      "description": "Среднее время восстановления (мин)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "dora_mttr_minutes", "legendFormat": "min" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "green" },
+              { "value": 30, "color": "yellow" },
+              { "value": 60, "color": "orange" },
+              { "value": 1440, "color": "red" }
+            ]
+          },
+          "unit": "m"
+        }
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "background"
+      }
+    },
+    {
+      "title": "SPACE METRICS",
+      "type": "row",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 },
+      "collapsed": false
+    },
+    {
+      "title": "Developer Satisfaction",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 5, "x": 0, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "space_satisfaction_score", "legendFormat": "score" }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 1, "max": 5,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "red" },
+              { "value": 2.5, "color": "orange" },
+              { "value": 3.5, "color": "yellow" },
+              { "value": 4, "color": "green" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "CI Success Rate",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 5, "x": 5, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "space_ci_success_rate", "legendFormat": "%" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "red" },
+              { "value": 80, "color": "orange" },
+              { "value": 90, "color": "yellow" },
+              { "value": 95, "color": "green" }
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      "options": { "colorMode": "background" }
+    },
+    {
+      "title": "Commits / PRs / Reviews",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 5, "x": 10, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [
+        { "expr": "space_commits_total", "legendFormat": "Commits" },
+        { "expr": "space_pr_review_time_hours", "legendFormat": "Review Time (h)" }
+      ],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "value": null, "color": "blue" }] } } },
+      "options": { "colorMode": "value" }
+    },
+    {
+      "title": "CI Pipeline Duration",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 4, "x": 15, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "space_pipeline_duration_minutes", "legendFormat": "min" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "value": null, "color": "green" }, { "value": 10, "color": "yellow" }, { "value": 15, "color": "red" }] },
+          "unit": "m"
+        }
+      },
+      "options": { "colorMode": "background" }
+    },
+    {
+      "title": "Last Updated",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 5, "x": 19, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "time() - metrics_last_updated", "legendFormat": "sec ago" }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "value": null, "color": "green" }, { "value": 120, "color": "orange" }, { "value": 300, "color": "red" }] },
+          "unit": "s"
+        }
+      },
+      "options": { "colorMode": "background" }
+    },
+    {
+      "title": "DEVELOPER EXPERIENCE",
+      "type": "row",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 12 },
+      "collapsed": false
+    },
+    {
+      "title": "Feedback Loops",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "devex_feedback_loops", "legendFormat": "score" }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 1, "max": 5,
+          "thresholds": { "steps": [{ "value": null, "color": "red" }, { "value": 2.5, "color": "orange" }, { "value": 3.5, "color": "yellow" }, { "value": 4, "color": "green" }] }
+        }
+      }
+    },
+    {
+      "title": "Cognitive Load",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "devex_cognitive_load", "legendFormat": "score" }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 1, "max": 5,
+          "thresholds": { "steps": [{ "value": null, "color": "red" }, { "value": 2.5, "color": "orange" }, { "value": 3.5, "color": "yellow" }, { "value": 4, "color": "green" }] }
+        }
+      }
+    },
+    {
+      "title": "Flow State",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [{ "expr": "devex_flow_state", "legendFormat": "score" }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 1, "max": 5,
+          "thresholds": { "steps": [{ "value": null, "color": "red" }, { "value": 2.5, "color": "orange" }, { "value": 3.5, "color": "yellow" }, { "value": 4, "color": "green" }] }
+        }
+      }
+    },
+    {
+      "title": "DORA Metrics Trend",
+      "description": "Динамика метрик DORA во времени",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "" },
+      "targets": [
+        { "expr": "dora_deployment_frequency", "legendFormat": "Deploy Freq (per week)" },
+        { "expr": "dora_lead_time_minutes", "legendFormat": "Lead Time (min)" },
+        { "expr": "dora_change_failure_rate", "legendFormat": "CFR (%)" },
+        { "expr": "dora_mttr_minutes", "legendFormat": "MTTR (min)" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "pointSize": 5,
+            "showPoints": "auto"
+          }
+        }
+      },
+      "options": {
+        "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"] },
+        "tooltip": { "mode": "multi" }
+      }
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "tags": ["dora", "space", "devex", "devops"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "DevOps Metrics — DORA / SPACE / DevEx",
+  "uid": "devops-metrics-main",
+  "version": 1
+}

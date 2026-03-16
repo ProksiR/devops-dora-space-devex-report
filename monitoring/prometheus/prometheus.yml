@@ -1,0 +1,22 @@
+# prometheus.yml — Конфигурация Prometheus
+# Скрейпит метрики с collector каждые 15 секунд
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alerts.yml"
+
+scrape_configs:
+  # DORA / SPACE / DevEx метрики с collector
+  - job_name: "devops-metrics"
+    static_configs:
+      - targets: ["collector:8080"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # Self-monitoring Prometheus
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,47 @@
+@startuml Metrics Architecture
+!theme cerulean
+skinparam backgroundColor #FEFEFE
+
+title Архитектура сбора метрик DORA/SPACE/DevEx
+
+package "Источники данных" {
+  [Git API] as git
+  [CI/CD API] as cicd
+  [Jira API] as jira
+  [Опросы] as survey
+}
+
+package "Сбор и обработка" {
+  [Metrics Collector] as collector
+  [DORA Calculator] as dora
+  [SPACE Analyzer] as space
+  [DevEx Processor] as devex
+}
+
+package "Хранение" {
+  database "Prometheus\n(временные ряды)" as prom
+}
+
+package "Визуализация" {
+  [Grafana\nDORA Dashboard] as graf_dora
+  [Grafana\nSPACE Dashboard] as graf_space
+  [Алерты] as alerts
+}
+
+git --> collector
+cicd --> collector
+jira --> collector
+survey --> collector
+
+collector --> dora
+collector --> space
+collector --> devex
+
+dora --> prom
+space --> prom
+devex --> prom
+
+prom --> graf_dora
+prom --> graf_space
+prom --> alerts
+@enduml

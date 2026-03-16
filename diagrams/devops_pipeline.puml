@@ -1,0 +1,36 @@
+@startuml DevOps Pipeline
+!theme cerulean
+skinparam backgroundColor #FEFEFE
+
+title DevOps CI/CD Pipeline
+
+actor Developer as dev
+database "Git\n(GitHub)" as git
+rectangle "CI Pipeline" as ci {
+  card "Lint" as lint
+  card "Test" as test
+  card "Build" as build
+}
+rectangle "CD Pipeline" as cd {
+  card "Docker\nRegistry" as registry
+  card "Kubernetes" as k8s
+}
+cloud "Production" as prod
+rectangle "Monitoring" as mon {
+  card "Prometheus" as prom
+  card "Grafana" as graf
+}
+
+dev --> git : push
+git --> lint : webhook
+lint --> test
+test --> build
+build --> registry : docker push
+registry --> k8s : deploy
+k8s --> prod
+prod --> prom : metrics
+prom --> graf : query
+
+note right of ci : DORA: Lead Time\nначинается здесь
+note right of prod : DORA: Deployment\nзаканчивается здесь
+@enduml

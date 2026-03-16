@@ -1,0 +1,35 @@
+{
+  "survey_date": "2025-03-10",
+  "team": "Platform Team",
+  "scale": "1-5 (1=плохо, 5=отлично)",
+  "responses": [
+    {
+      "developer": "dev_a",
+      "feedback_loops": [4, 3, 4, 3],
+      "cognitive_load": [3, 4, 2, 3],
+      "flow_state": [3, 4, 3, 2],
+      "comments": "CI слишком долгий, хотелось бы быстрее получать результаты тестов"
+    },
+    {
+      "developer": "dev_b",
+      "feedback_loops": [3, 3, 3, 4],
+      "cognitive_load": [4, 3, 3, 3],
+      "flow_state": [4, 3, 2, 3],
+      "comments": "Слишком много совещаний по утрам, сложно войти в поток"
+    },
+    {
+      "developer": "dev_c",
+      "feedback_loops": [4, 4, 3, 4],
+      "cognitive_load": [3, 3, 4, 3],
+      "flow_state": [3, 4, 3, 3],
+      "comments": "Документация улучшилась, но onboarding по-прежнему сложный"
+    },
+    {
+      "developer": "dev_d",
+      "feedback_loops": [3, 2, 4, 3],
+      "cognitive_load": [2, 3, 2, 3],
+      "flow_state": [2, 3, 3, 2],
+      "comments": "Много переключений между проектами, тяжело сфокусироваться"
+    }
+  ]
+}
